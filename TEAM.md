@@ -1,11 +1,13 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Solo
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): SOLO-2A202603637
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Nguyễn Minh Thông | 2A202603637 | P1–P5 | Cả 5 vai: `starter/` (CP1–CP5), sửa `product/` (B1–B5, ca biên, ST2), hồ sơ, demo |
+
+> Làm solo (1 người kiêm P1–P5). `python run.py check CP0` và `submit-check` vì thế luôn báo CHƯA ĐẠT ở dòng "≥ 3 thành viên kèm MSHV": regex của `run.py` cần ít nhất 3 dòng và MSHV toàn chữ số, còn MSHV thật là `2A202603637` (có chữ `A`). MSHV ghi đúng như thật, không thêm thành viên giả. Phân tích cá nhân ở `submission/INDIVIDUAL/2A202603637.md`; chữ số cuối là 7 → lát cắt `new_policy` (B3).
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
