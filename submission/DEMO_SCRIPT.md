@@ -30,4 +30,6 @@ python run.py all                                  # nhịp 4: chạy lại toà
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_ CHƯA CÓ: cần quay video (≤ 6 phút) chạy hai lệnh live ở trên cho nhịp 2 và nhịp 3, rồi dán link Drive hoặc YouTube (không công khai) vào đây.
+https://github.com/ToyzZone/K5-L3L4-Track3-Day28-Capstone-Product/blob/nop-d28/submission/demo_du_phong.mp4 (tệp `submission/demo_du_phong.mp4` trong repo, dài 2 phút 23 giây, nhịp 2 và nhịp 3)
+
+Video này không phải bản quay màn hình. Nó được dựng bằng Remotion từ stdout thật của `python submission/demo_case.py C-023` và `python submission/demo_case.py C-015 --seed 22`, chạy ngày 15/12/2026 tại commit `258f8c5` (manifest `9af0a531`). Chữ trong khung terminal là output nguyên văn, đọc từ file, không gõ lại. Giọng đọc là giọng tổng hợp VieNeu-TTS, không phải giọng tôi. Hai lệnh trên chạy offline, mỗi lệnh dưới 1 giây, nên khi mất mạng vẫn chạy live được.
