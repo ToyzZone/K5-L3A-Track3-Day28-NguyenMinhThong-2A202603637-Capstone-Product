@@ -1,0 +1,58 @@
+{
+  "before_commit": "5a9699e",
+  "manifest_sha256": "9af0a531babf99ef79006b23049ae8ef8114ba5f3ae98b6bddb60a4f92f4b62e",
+  "before": {
+    "pass_at_1": 0.975,
+    "pass_hat_k": 0.925,
+    "pass_hat_k_ci95": [
+      0.8014,
+      0.9742
+    ],
+    "total_cost_vnd": 773.388,
+    "cost_per_solved_vnd": 6.6102,
+    "latency_p50_ms": 1938.0,
+    "latency_p95_ms": 2455.0,
+    "labels": {
+      "CHECKER": 0,
+      "SENSE": 0,
+      "CONTRACT": 0,
+      "KNOW": 0,
+      "DECIDE": 3,
+      "ACT": 0
+    }
+  },
+  "after": {
+    "pass_at_1": 1.0,
+    "pass_hat_k": 1.0,
+    "pass_hat_k_ci95": [
+      0.9124,
+      1.0
+    ],
+    "total_cost_vnd": 773.388,
+    "cost_per_solved_vnd": 6.4449,
+    "latency_p50_ms": 1938.0,
+    "latency_p95_ms": 2455.0,
+    "labels": {
+      "CHECKER": 0,
+      "SENSE": 0,
+      "CONTRACT": 0,
+      "KNOW": 0,
+      "DECIDE": 0,
+      "ACT": 0
+    }
+  },
+  "compare": {
+    "same_manifest": true,
+    "paired": {
+      "both_pass": 37,
+      "both_fail": 0,
+      "fixed": 3,
+      "broken": 0
+    },
+    "mcnemar_p": 0.25,
+    "delta_pass_hat_k": 0.075,
+    "delta_cost_per_solved_vnd": -0.1653,
+    "regressed_cases": []
+  },
+  "model_disagreed_runs": 18
+}
