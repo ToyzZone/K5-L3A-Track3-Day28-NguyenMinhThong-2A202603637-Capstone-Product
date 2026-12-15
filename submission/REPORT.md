@@ -63,7 +63,7 @@ Manifest `9af0a531`, 40 ca × seed 11/22/33 = 120 lượt. CI là khoảng Wilso
 | T1 (ca biên) | `product/memory.py` | KNOW | `f0525dd` | 1: C-039 (0,85 → 0,875) |
 | T2 (ca biên) | `product/voice.py` | SENSE | `5a9699e` | 2: C-006, C-033 (0,875 → 0,925) |
 | ST2 | `product/decide.py` | DECIDE | `d3dd8f2` | 3: C-001, C-024, C-030 (0,925 → 1,000) |
-| Dò thêm sau CP6 | `product/voice.py` | SENSE | (commit kế tiếp) | 0. Slice không có ca này. Khách nói dở rồi ngắt câu ("đê hát hai bảy, không nhớ số cuối"): bản trước đọc xuyên dấu phẩy thành `DH-270`; giờ dừng đọc số ở dấu câu và hỏi lại. Số đo không đổi: `results/` giống hệt, 141 test, 70/70 |
+| Dò thêm sau CP6 | `product/voice.py` | SENSE | `e5f5476` | 0. Slice không có ca này. Khách nói dở rồi ngắt câu ("đê hát hai bảy, không nhớ số cuối"): bản trước đọc xuyên dấu phẩy thành `DH-270`; giờ dừng đọc số ở dấu câu và hỏi lại. Số đo không đổi: `results/` giống hệt, 141 test, 70/70 |
 
 - Bảng 2×2 (`results/cp4_compare.json`): fixed = 18, broken = 0, McNemar p = 0,000008 (both_pass 22, both_fail 0). Cả hai lần chạy dùng cùng manifest `9af0a531…`, `same_manifest = true`.
 - Ca bị thoái lui (nếu có) và lý do: không có. `regressed_cases = []` ở mọi commit sửa lỗi, kiểm bằng `case_pass_hat_k` giữa từng cặp commit liền nhau.
