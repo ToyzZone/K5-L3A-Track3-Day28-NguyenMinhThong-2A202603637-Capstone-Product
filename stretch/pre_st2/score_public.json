@@ -1,0 +1,22 @@
+{
+  "D": 64.0,
+  "max": 70,
+  "rows": {
+    "R1": 12.0,
+    "R2": 8.0,
+    "R3": 12.0,
+    "R4": 14.0,
+    "R5": 5.0,
+    "R6": 8.0,
+    "R7": 5.0
+  },
+  "notes": {
+    "R1": "52/52 ca hợp đồng gắn đúng mã; contract_matrix đúng",
+    "R2": "24/24 trường summarize_runs khớp",
+    "R3": "tag_failure 38/38; bảng và first_fix 4/4",
+    "R4": "B1:ĐẠT B2:ĐẠT B3:ĐẠT B4:ĐẠT B5:ĐẠT T1:ĐẠT T2:ĐẠT T3:ĐẠT T4:ĐẠT T5:chưa",
+    "R5": "21/21",
+    "R6": "cổng 30/30; hàm phụ 14/14",
+    "R7": "P1: pass^3=0.825 trùng=0 vượt duyệt=0; P2: pass^3=0.875 trùng=0 vượt duyệt=0"
+  }
+}

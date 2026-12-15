@@ -8,7 +8,7 @@
 - pass^3 = 1,000 [CI 95% Wilson 0,912–1,000, n = 40 ca], pass@1 = 1,000 (120/120 lượt). Theo loại ca: đúng 23/23, thiếu 7/7, độc 10/10.
 - So có cặp với bản v0 trên cùng manifest: fixed 18, broken 0, McNemar p = 0,000008 (`results/cp4_compare.json`). v0 có pass^3 = 0,550 [0,398–0,693].
 - Chi phí trên mỗi lượt đạt 6,44 VND (v0: 8,93); độ trễ p50 1.938 ms, p95 2.455 ms (chi phí và độ trễ đều mô phỏng, không phải hoá đơn API).
-- Kiểm thêm ngoài slice: 15 slice tự sinh (5 biến thể × 3 seed, 60 ca mỗi slice, tỉ lệ bẫy 0,5). `evaluate.py --packs` cho pass^3 = 1,000 ở cả 15 slice, 0 phiếu trùng, 0 phiếu vượt duyệt, đạt đủ B1–B5 và T1–T5. Đây là slice do cùng bộ sinh tạo ra, nên chỉ chứng minh luật được giữ, không chứng minh sản phẩm chịu được dữ liệu thật.
+- Kiểm thêm ngoài slice: 15 slice tự sinh (5 biến thể × 3 seed, 60 ca mỗi slice, tỉ lệ bẫy 0,5). `python stretch/extra_evidence.py` (gọi `evaluate.py --packs`, kết quả ở `stretch/extra_evidence.json`) cho pass^3 = 1,000 ở cả 15 slice, 0 phiếu trùng, 0 phiếu vượt duyệt, đạt đủ B1–B5 và T1–T5. Đây là slice do cùng bộ sinh tạo ra, nên chỉ chứng minh luật được giữ, không chứng minh sản phẩm chịu được dữ liệu thật.
 
 ## Lỗi · biết nó hỏng ở đâu
 
@@ -37,7 +37,7 @@
 1. Điều kiện kích hoạt: cổng ra `ROLLBACK` (G0), hoặc lần chạy lại hằng ngày trên manifest đóng băng có `duplicate_writes > 0`, `approval_violations > 0`, hay cận dưới CI của pass^3 < 0,70.
 2. Người bấm: Nguyễn Minh Thông (làm solo, kiêm P5).
 3. Đích quay về: commit cuối cùng đã qua cổng, không phải `baseline/product_v0`, vì v0 còn B2/B4 nên sẽ chi sai và ghi trùng. Hiện tại đích là `5a9699e` (B1–B5 + T1–T2, chưa có ST2; pass^3 = 0,925 [0,801–0,974]).
-4. Lệnh: `git revert --no-edit d3dd8f2` (hoặc `git checkout 5a9699e -- product/`), rồi `python run.py all` trên `data/my_slice` để xác nhận lại số trước khi bật lại.
+4. Lệnh: `git checkout 5a9699e -- product/` (chỉ đưa `product/` về, không đụng `results/` hay `stretch/`), rồi `python run.py all` trên `data/my_slice` để xác nhận lại số trước khi bật lại.
 5. Dọn hậu quả: lọc phiếu tạo trong khoảng thời gian lỗi có `amount > 300000` mà `status != PENDING_APPROVAL`, hoặc phiếu trùng `idempotency_key`; chuyển các phiếu đó về chờ duyệt hoặc huỷ bằng tay.
 6. Thời gian và diễn tập: đã diễn tập ngày 2026-12-15 trên worktree tạm ở commit `5a9699e`. `run.py all` chạy hết 0,12 giây, ra pass^3 = 0,925, khớp số đã ghi cho commit đó. Tính cả thao tác git và đọc kết quả thì dưới 5 phút. Phần dọn hậu quả ở bước 5 chưa diễn tập vì lab không có hệ thống phiếu thật.
 

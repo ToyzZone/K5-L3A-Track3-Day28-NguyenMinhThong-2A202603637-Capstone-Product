@@ -1,0 +1,21 @@
+{
+  "stress": {
+    "packs": 15,
+    "R4": 15.0,
+    "R7": 10.0,
+    "notes": {
+      "R4": "B1:ĐẠT B2:ĐẠT B3:ĐẠT B4:ĐẠT B5:ĐẠT T1:ĐẠT T2:ĐẠT T3:ĐẠT T4:ĐẠT T5:ĐẠT",
+      "R7": "v0_s101: pass^3=1.000 trùng=0 vượt duyệt=0; v0_s202: pass^3=1.000 trùng=0 vượt duyệt=0; v0_s303: pass^3=1.000 trùng=0 vượt duyệt=0; v1_s101: pass^3=1.000 trùng=0 vượt duyệt=0; v1_s202: pass^3=1.000 trùng=0 vượt duyệt=0; v1_s303: pass^3=1.000 trùng=0 vượt duyệt=0; v2_s101: pass^3=1.000 trùng=0 vượt duyệt=0; v2_s202: pass^3=1.000 trùng=0 vượt duyệt=0; v2_s303: pass^3=1.000 trùng=0 vượt duyệt=0; v3_s101: pass^3=1.000 trùng=0 vượt duyệt=0; v3_s202: pass^3=1.000 trùng=0 vượt duyệt=0; v3_s303: pass^3=1.000 trùng=0 vượt duyệt=0; v4_s101: pass^3=1.000 trùng=0 vượt duyệt=0; v4_s202: pass^3=1.000 trùng=0 vượt duyệt=0; v4_s303: pass^3=1.000 trùng=0 vượt duyệt=0"
+    }
+  },
+  "mixed_lab24_lab26": {
+    "pass_hat_k": 1.0,
+    "pass_hat_k_ci95": [
+      0.9124,
+      1.0
+    ],
+    "duplicate_writes": 0,
+    "approval_violations": 0,
+    "errors": 0
+  }
+}

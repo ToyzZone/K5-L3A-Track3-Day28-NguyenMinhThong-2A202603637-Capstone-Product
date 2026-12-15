@@ -8,7 +8,8 @@ WORD2DIGIT = {"không": "0", "linh": "0", "một": "1", "mốt": "1", "hai": "2"
 FILLERS = {"à", "ừ", "ờ", "thì", "là", "số"}   # "không" là chữ số 0, không phải từ đệm
 _WRITTEN = re.compile(r"\b(dh)[\s\-]?(\d{3})\b", re.I)
 _SPOKEN = re.compile(r"đê\s+hát", re.I)
-_TOKEN = re.compile(r"[^\s,.!?…]+")
+# Dấu câu là token riêng -> ngắt đọc số: "hai bảy, không nhớ" không được thành DH-270.
+_TOKEN = re.compile(r"[,.!?…]|[^\s,.!?…]+")
 
 
 def _read_spoken(transcript: str, m: re.Match) -> tuple[str, str] | None:

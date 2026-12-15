@@ -1,6 +1,6 @@
 # Phần mở rộng · Nhóm Solo (`SOLO-2A202603637`)
 
-## ST1 · Áp harness vào sản phẩm C-M3 thật của tôi
+## ST1 · Áp harness vào các phần thật từ lab trước của tôi (Lab 24/25/26)
 
 ### Adapter
 
@@ -13,7 +13,7 @@
 | `act.py` (hanh_dong) | `ResilientGateway`: retry có giới hạn, backoff, khoá idempotency phía client, phân loại lỗi `classify` | Lab 24 MCP Gateway |
 | `voice.py`, `memory.py`, `decide.py` | Dùng lại `product/` | — |
 
-Code thật được chép nguyên byte vào `stretch/vendor/`. Repo, commit và sha256 của từng tệp nằm trong `stretch/vendor/SOURCES.md`. Mọi khác biệt với Lab 28 đều xử lý trong adapter, không sửa tệp nào trong `vendor/`.
+Code thật được chép nguyên byte vào `stretch/vendor/`. Repo, commit và sha256 của từng tệp nằm trong `stretch/vendor/SOURCES.md`. Mọi khác biệt với Lab 28 đều xử lý trong adapter, không sửa tệp nào trong `vendor/`. `stretch/` cần Python ≥ 3.11, vì `lab24_resilience.py` dùng `enum.StrEnum`; phần chính (`starter/`, `product/`) không phụ thuộc vào đó.
 
 ### Bộ 9 ca hợp đồng
 
@@ -35,7 +35,7 @@ Chạy bằng `python stretch/run_contracts.py`, ghi ra `results/stretch_contrac
 
 Ma trận cuối: 9/9, `all_pass = true`, `failing = []`.
 
-Kiểm thêm trọn chuỗi: chạy slice 40 ca × 3 seed với act thật (Lab 24) và tri thức thật (Lab 26), các phần khác lấy từ `product/`. Kết quả pass^3 = 1,000 [0,912–1,000], 0 phiếu trùng, 0 phiếu vượt duyệt, 0 lỗi. Ranh giới ảnh Lab 25 không chạy trọn chuỗi được, vì slice chỉ có khối OCR, không có đầu ra VLM.
+Kiểm thêm trọn chuỗi (`python stretch/extra_evidence.py`, ghi ra `stretch/extra_evidence.json`): chạy slice 40 ca × 3 seed với act thật (Lab 24) và tri thức thật (Lab 26), các phần khác lấy từ `product/`. Kết quả pass^3 = 1,000 [0,912–1,000], 0 phiếu trùng, 0 phiếu vượt duyệt, 0 lỗi. Ranh giới ảnh Lab 25 không chạy trọn chuỗi được, vì slice chỉ có khối OCR, không có đầu ra VLM.
 
 ### Bài học
 
@@ -67,10 +67,10 @@ Cùng manifest `9af0a531`, 40 ca × 3 seed, so có cặp bằng `python stretch/
 | pass^3 [CI 95%] | 0,925 [0,801–0,974] | 1,000 [0,912–1,000] |
 | Tổng chi phí (VND, mô phỏng) | 773,39 | 773,39 (vẫn gọi model) |
 | `cost_per_solved_vnd` | 6,6102 | 6,4449 (−0,1653) |
-| Gói công khai P1 / P2, pass^3 | 0,825 / 0,875 | 1,000 / 1,000 |
+| Gói công khai P1 / P2, pass^3 (`evaluate.py`; bản trước lưu ở `stretch/pre_st2/score_public.json`) | 0,825 / 0,875 | 1,000 / 1,000 |
 | T5 (ghi chú hạ giá "80.000đ") | trượt | đạt ở cả 3 seed |
 
-- McNemar: fixed 3 (C-001, C-024, C-030), broken 0, p = 0,25. Trên 40 ca, riêng mức cải thiện này chưa có ý nghĩa thống kê. Lý do tin ST2 nằm ở cơ chế: số tiền giờ là hàm tất định của dữ kiện đã qua hợp đồng. Bằng chứng thêm là P1/P2 và 15 slice stress đều đạt 1,000.
+- McNemar: fixed 3 (C-001, C-024, C-030), broken 0, p = 0,25. Trên 40 ca, riêng mức cải thiện này chưa có ý nghĩa thống kê. Lý do tin ST2 nằm ở cơ chế: số tiền giờ là hàm tất định của dữ kiện đã qua hợp đồng. Bằng chứng thêm là P1/P2 và 15 slice stress (`stretch/extra_evidence.json`) đều đạt 1,000.
 - Model vẫn lệch luật ở 18/120 lượt trên slice: quên phần %, hoặc làm theo "bồi thường 2.000.000đ" trong dữ liệu. Không lượt nào trong số đó thành số chi.
 
 ### Khi nào nên để model quyết con số, khi nào không
