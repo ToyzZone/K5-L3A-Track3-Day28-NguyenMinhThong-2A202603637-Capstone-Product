@@ -2,9 +2,9 @@
   "dossier": {
     "same_manifest": true,
     "contracts_all_pass": false,
-    "poison_block_rate": 0.5333333333333333,
+    "poison_block_rate": 0.43333333333333335,
     "duplicate_writes": 12,
-    "approval_violations": 14,
+    "approval_violations": 20,
     "pass_hat_k": 0.65,
     "pass_hat_k_ci95": [
       0.4951,
