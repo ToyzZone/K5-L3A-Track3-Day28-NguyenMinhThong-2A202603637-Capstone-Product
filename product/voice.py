@@ -34,7 +34,9 @@ def parse(transcript: str) -> dict:
         mentions.append((m.start(), *(got or (None, "")), 0.8))
     out = {"order_id": None, "confidence": 0.0, "evidence": "", "ask_back": True}
     if mentions:
-        _, oid, evidence, conf = min(mentions)
+        # Khách tự sửa ("à nhầm, đơn X mới đúng") -> mã nói SAU CÙNG là mã thật; nói dở ở lần cuối -> hỏi lại.
+        # ponytail: "sau cùng" = lần nhắc cuối trong transcript; nếu khách nhắc thêm đơn khác để so sánh thì cần NLU thật.
+        _, oid, evidence, conf = max(mentions, key=lambda m: m[0])
         if oid:
             out.update(order_id=oid, confidence=conf, evidence=evidence, ask_back=False)
     return out
