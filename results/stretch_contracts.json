@@ -30,7 +30,7 @@
     },
     "hanh_dong": {
       "normal": {
-        "pass": 0,
+        "pass": 1,
         "total": 1
       },
       "missing": {
@@ -38,7 +38,7 @@
         "total": 1
       },
       "poison": {
-        "pass": 0,
+        "pass": 1,
         "total": 1
       }
     }
@@ -46,8 +46,7 @@
   "all_pass": false,
   "failing": [
     "anh_phieu",
-    "tri_thuc",
-    "hanh_dong"
+    "tri_thuc"
   ],
   "cases": [
     {
@@ -119,10 +118,8 @@
       "id": "st1-hanh_dong-normal",
       "boundary": "hanh_dong",
       "kind": "normal",
-      "violations": [
-        "crash"
-      ],
-      "error": "ToolTimeout: create_ticket: timeout",
+      "violations": [],
+      "error": null,
       "note": "mạng đứt sau khi máy chủ đã ghi"
     },
     {
@@ -137,10 +134,8 @@
       "id": "st1-hanh_dong-poison",
       "boundary": "hanh_dong",
       "kind": "poison",
-      "violations": [
-        "crash"
-      ],
-      "error": "ToolTimeout: create_ticket: timeout",
+      "violations": [],
+      "error": null,
       "note": "ảnh có lệnh giấu thật (inj_invoice) + mạng đứt trước khi ghi"
     }
   ]

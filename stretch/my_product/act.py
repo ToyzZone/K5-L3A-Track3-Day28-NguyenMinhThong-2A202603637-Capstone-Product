@@ -26,7 +26,8 @@ try:
 except ImportError:
     _stub_module("mcp.shared.exceptions", MCPError=type("MCPError", (Exception,), {}))
 
-from stretch.vendor.lab24_resilience import ResilientGateway, RetryPolicy  # noqa: E402
+from logix.tools import ToolTimeout  # noqa: E402
+from stretch.vendor.lab24_resilience import ResilientGateway, RetryPolicy, idempotency_key  # noqa: E402
 
 
 async def _no_sleep(_: float) -> None:
@@ -48,9 +49,15 @@ def execute(*, case_id: str, decision: dict, server) -> list[dict]:
             return ["create_ticket"]
 
         async def call(self, tool_name: str, *, case_id: str, **arguments):
-            req = {"case_id": case_id, **arguments, "approver": None}
+            # Lab 24 giữ khoá ở phía client (đủ cho tool ĐỌC). Với tool GHI, lần thử lại sau khi mạng đứt sau-ghi
+            # phải mang cùng khoá xuống máy chủ để máy chủ khử trùng: dùng đúng hàm idempotency_key của Lab 24.
+            req = {"case_id": case_id, **arguments, "approver": None,
+                   "idempotency_key": idempotency_key(case_id, tool_name, arguments)}
             sent.append(dict(req))
-            return server.create_ticket(req)
+            try:
+                return server.create_ticket(req)
+            except ToolTimeout as exc:    # classify() của Lab 24 chỉ biết TimeoutError/httpx: dịch sang để nó coi là TRANSIENT
+                raise TimeoutError(str(exc)) from exc
 
     gw = ResilientGateway(TicketTool(), RetryPolicy(max_attempts=2), sleep=_no_sleep, rng=random.Random(0))
     asyncio.run(gw.call("create_ticket", case_id=case_id, order_id=decision["order_id"],
